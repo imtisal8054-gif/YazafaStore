@@ -1,0 +1,15 @@
+# Laravel
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+/backend/vendor/
+/backend/storage/logs/*
+/backend/bootstrap/cache/*.php
+
+# Frontend
+/frontend/node_modules/
+/frontend/dist/
+
+# System
+.DS_Store
+Thumbs.db
