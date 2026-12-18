@@ -13,9 +13,12 @@ return [
 
     'allowed_methods' => ['*'],
 
-    'allowed_origins' => [
-        'https://fuzzy-goggles-pj5vvv6xqrqwf7w96-5173.app.github.dev',
-    ],
+    'allowed_origins' => array_filter(
+    array_map(
+        'trim',
+        explode(',', env('FRONTEND_URL', 'http://localhost:5173'))
+    )
+),
 
     'allowed_origins_patterns' => [],
 

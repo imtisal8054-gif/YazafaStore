@@ -61,24 +61,27 @@ class ProductSeeder extends Seeder
             ],
         ];
 
-        foreach ($products as $item) {
-            $category = Category::where(
-                'slug',
-                $item['category']
-            )->first();
+       foreach ($products as $item) {
+    $category = Category::where(
+        'slug',
+        $item['category']
+    )->first();
 
-            if ($category) {
-                Product::create([
-                    'category_id' => $category->id,
-                    'name' => $item['name'],
-                    'slug' => $item['slug'],
-                    'description' => $item['description'],
-                    'price' => $item['price'],
-                    'image' => null,
-                    'stock' => $item['stock'],
-                    'is_active' => true,
-                ]);
-            }
+    if ($category) {
+        Product::updateOrCreate(
+            ['slug' => $item['slug']],
+            [
+                'category_id' => $category->id,
+                'name' => $item['name'],
+                'description' => $item['description'],
+                'price' => $item['price'],
+                'image' => null,
+                'stock' => $item['stock'],
+                'is_active' => true,
+            ]
+        );
+    }
+
         }
     }
 }

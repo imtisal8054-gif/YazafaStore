@@ -1,5 +1,5 @@
 
-const API_URL =
+const API_URL = import.meta.env.VITE_API_URL ||
   'https://fuzzy-goggles-pj5vvv6xqrqwf7w96-8000.app.github.dev/api';
 
 // Mengambil seluruh produk
